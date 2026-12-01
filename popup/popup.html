@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PadPlay Controller</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon-48.png" alt="PadPlay" class="logo">
+        <div>
+          <h1>PadPlay</h1>
+          <p id="siteHostLabel" class="site-host">Loading tab...</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable controller on this site">
+        <input type="checkbox" id="siteEnabledToggle">
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="card controller-card">
+      <div class="card-row">
+        <span class="status-dot" id="padStatusDot"></span>
+        <span class="pad-name" id="padName">Press any controller button...</span>
+      </div>
+      <div class="pad-meta" id="padMeta">Waiting for gamepad input</div>
+      <div class="live-pills" id="livePills"></div>
+    </section>
+
+    <section class="card">
+      <label class="field-label" for="profileSelect">Site Profile</label>
+      <select id="profileSelect" class="select"></select>
+      <p id="profileDesc" class="profile-desc"></p>
+
+      <div class="quick-grid" id="quickPreview"></div>
+    </section>
+
+    <section class="card">
+      <div class="control-row">
+        <label for="deadzoneRange">Stick Deadzone <span id="deadzoneVal" class="mono">0.22</span></label>
+        <input type="range" id="deadzoneRange" min="0.05" max="0.50" step="0.01">
+      </div>
+      <div class="control-row">
+        <label for="mouseSpeedRange">Mouse Speed <span id="mouseSpeedVal" class="mono">14</span></label>
+        <input type="range" id="mouseSpeedRange" min="4" max="32" step="1">
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="virtualCursorToggle">
+        <span>Show virtual cursor for Right Stick</span>
+      </label>
+    </section>
+
+    <footer class="footer">
+      <button id="openOptionsBtn" class="btn-primary" type="button">Customize Mapping &amp; Tester</button>
+    </footer>
+  </div>
+
+  <script src="../shared/key-codes.js"></script>
+  <script src="../shared/presets.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

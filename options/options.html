@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PadPlay — Controller Remapper &amp; Tester</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="layout">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../icons/icon-48.png" alt="PadPlay" class="logo">
+        <div>
+          <h1>PadPlay Controller Remapper &amp; Tester</h1>
+          <p class="subtitle">Map any gamepad to keyboard &amp; mouse controls, test raw inputs, and manage per-site profiles.</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <label class="toggle-chip">
+          <input type="checkbox" id="hudToastToggle">
+          <span>In-Game HUD Toasts</span>
+        </label>
+        <button id="exportBtn" class="btn-secondary" type="button">Export JSON</button>
+        <button id="importBtn" class="btn-secondary" type="button">Import JSON</button>
+        <input type="file" id="importFileInput" accept="application/json" hidden>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Left Column: Live Controller Tester + Site Overrides -->
+      <aside class="sidebar">
+        <section class="card">
+          <div class="section-head">
+            <h2>Live Controller Tester</h2>
+            <span id="testerBadge" class="badge">Disconnected</span>
+          </div>
+          <p id="testerPadInfo" class="muted">Connect your controller and press any button to activate the Gamepad API.</p>
+
+          <div class="subhead">Buttons</div>
+          <div id="testerButtons" class="tester-buttons"></div>
+
+          <div class="subhead">Axes / Sticks</div>
+          <div id="testerAxes" class="tester-axes"></div>
+
+          <button id="detectCustomInputBtn" class="btn-secondary full-width" type="button">
+            + Detect Any Button / Axis (Non-Standard Pads)
+          </button>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <h2>Per-Site Rules</h2>
+          </div>
+          <p class="muted">Sites you toggled in the popup appear here.</p>
+          <div class="field-group">
+            <label for="defaultProfileSelect">Global Default Profile</label>
+            <select id="defaultProfileSelect" class="input"></select>
+          </div>
+          <div id="siteRulesList" class="site-rules"></div>
+        </section>
+      </aside>
+
+      <!-- Right Column: Profile Editor -->
+      <section class="editor">
+        <div class="card profile-toolbar">
+          <div class="toolbar-left">
+            <div class="field-group inline">
+              <label for="profileEditorSelect">Editing Profile</label>
+              <select id="profileEditorSelect" class="input"></select>
+            </div>
+            <div class="field-group inline">
+              <label for="profileNameInput">Profile Name</label>
+              <input type="text" id="profileNameInput" class="input" maxlength="40">
+            </div>
+          </div>
+          <div class="toolbar-right">
+            <button id="newProfileBtn" class="btn-secondary" type="button">+ New</button>
+            <button id="duplicateProfileBtn" class="btn-secondary" type="button">Duplicate</button>
+            <button id="resetProfileBtn" class="btn-secondary" type="button">Reset</button>
+            <button id="deleteProfileBtn" class="btn-danger" type="button">Delete</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Analog Sticks &amp; Sensitivity</h2>
+          <div class="sticks-grid">
+            <div class="stick-card">
+              <div class="stick-head">
+                <h3>Left Stick</h3>
+                <select id="leftStickMode" class="input compact">
+                  <option value="keys">4-Way Keyboard Keys</option>
+                  <option value="mouse">Virtual Mouse Cursor</option>
+                  <option value="pointer_lock">Camera / Pointer Lock</option>
+                  <option value="none">Disabled</option>
+                </select>
+              </div>
+              <div id="leftStickKeys" class="dpad-bind-grid"></div>
+            </div>
+
+            <div class="stick-card">
+              <div class="stick-head">
+                <h3>Right Stick</h3>
+                <select id="rightStickMode" class="input compact">
+                  <option value="mouse">Virtual Mouse Cursor</option>
+                  <option value="pointer_lock">Camera / Pointer Lock</option>
+                  <option value="keys">4-Way Keyboard Keys</option>
+                  <option value="none">Disabled</option>
+                </select>
+              </div>
+              <div id="rightStickKeys" class="dpad-bind-grid"></div>
+            </div>
+          </div>
+
+          <div class="tuning-grid">
+            <div class="field-group">
+              <label for="deadzoneInput">Stick Deadzone: <span id="deadzoneLabel" class="mono">0.22</span></label>
+              <input type="range" id="deadzoneInput" min="0.05" max="0.55" step="0.01">
+            </div>
+            <div class="field-group">
+              <label for="triggerInput">Trigger Threshold: <span id="triggerLabel" class="mono">0.35</span></label>
+              <input type="range" id="triggerInput" min="0.10" max="0.90" step="0.05">
+            </div>
+            <div class="field-group">
+              <label for="mouseSpeedInput">Mouse Sensitivity: <span id="mouseSpeedLabel" class="mono">14</span></label>
+              <input type="range" id="mouseSpeedInput" min="4" max="36" step="1">
+            </div>
+            <label class="toggle-chip">
+              <input type="checkbox" id="virtualCursorInput">
+              <span>Show Virtual Cursor</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2>Controller Buttons</h2>
+            <span class="muted">Click any slot to bind a keyboard key or mouse click</span>
+          </div>
+          <div id="buttonMappingsGrid" class="bindings-grid"></div>
+        </div>
+
+        <div class="card" id="customAxesCard">
+          <div class="section-head">
+            <h2>Custom Non-Standard Axis Mappings</h2>
+            <span class="muted">Useful if your controller's D-pad or triggers use raw axes</span>
+          </div>
+          <div id="customAxesList" class="custom-axes-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Key / Mouse Capture Modal -->
+  <dialog id="bindDialog" class="dialog">
+    <div class="dialog-box">
+      <h3 id="bindDialogTitle">Bind Controller Input</h3>
+      <p id="bindDialogPrompt" class="muted">Press any key on your keyboard now...</p>
+
+      <div class="quick-bind-section">
+        <div class="subhead">Or pick Mouse / Common Key</div>
+        <div class="quick-bind-grid" id="quickBindButtons"></div>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="unbindBtn" class="btn-danger" type="button">Clear Binding</button>
+        <button id="cancelBindBtn" class="btn-secondary" type="button">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Raw Input Detection Modal -->
+  <dialog id="detectDialog" class="dialog">
+    <div class="dialog-box">
+      <h3>Detect Non-Standard Button or Axis</h3>
+      <p id="detectStatus" class="muted">Press any button or push any stick/trigger on your controller...</p>
+      <div class="dialog-actions">
+        <button id="cancelDetectBtn" class="btn-secondary" type="button">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../shared/key-codes.js"></script>
+  <script src="../shared/presets.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
